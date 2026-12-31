@@ -25,6 +25,15 @@ public class Beverage extends Product {
         }
     }
 
+    public void startMaking() {
+        System.out.println("\n********\n" +
+                "스태프 존으로 이동 중...\n" +
+                ".\n" +
+                ".\n" +
+                ".\n" +
+                "이제 주문서에 따라 음료를 제조합시다.");
+    }
+
     public void prepareCup() {
         if (orderType == OrderType.HERE) {
             System.out.println("머그컵 1잔을 꺼냅니다.");
@@ -46,12 +55,7 @@ public class Beverage extends Product {
     }
 
     public void complete() {
-        System.out.println("\n********\n" +
-                "스태프 존으로 이동 중...\n" +
-                ".\n" +
-                ".\n" +
-                ".\n" +
-                "이제 주문서에 따라 음료를 제조합시다.");
+        startMaking();
 
         prepareCup();
         temperature.prepare(base);

@@ -13,12 +13,7 @@ public class Coffee extends Beverage{
 
     @Override
     public void complete() {
-        System.out.println("\n********\n" +
-                "스태프 존으로 이동 중...\n" +
-                ".\n" +
-                ".\n" +
-                ".\n" +
-                "이제 주문서에 따라 음료를 제조합시다.");
+        startMaking();
 
         prepareCup();
         extract();
