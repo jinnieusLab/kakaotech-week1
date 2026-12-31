@@ -12,7 +12,6 @@ public class Product {
     }
 
     public void give() {
-        System.out.println(name + " " + orderType+" 주문을 완료하여 전달합니다.\n" +
-                "---" + price + "원 결제 완료---");
+        System.out.println(name + " " + orderType+" 주문을 완료하여 전달합니다.");
     }
 }
