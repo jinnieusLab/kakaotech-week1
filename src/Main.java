@@ -12,12 +12,26 @@ public class Main {
         System.out.println("-------------------\n" +
                 "어서오세요 카페 구름입니다. 주문을 도와드릴까요?");
         orderType = chooseOrderType();
+        if (orderType == null) {
+            System.out.println("주문을 종료합니다.");
+            return;
+        }
+
         Financier financier = orderFinancier();
         Beverage beverage = orderBeverage();
+        if (financier == null && beverage == null) {
+            System.out.println("주문하신 상품이 없습니다.");
+            return;
+        }
+
         pay(financier, beverage);
 
-        beverage.complete();
-        financier.give();
+        if (beverage != null) {
+            beverage.complete();
+        }
+        if (financier != null) {
+            financier.give();
+        }
     }
 
     // 주문 타입 선택
@@ -30,17 +44,19 @@ public class Main {
 
         int num = sc.nextInt();
 
-        if (num == 0){
-            return null;
-        } else if (num == 1) {
+        while (num < 0 || num > 3) {
+            System.out.print("0번부터 3번 사이의 번호를 입력해주세요: ");
+            num = sc.nextInt();
+        }
+
+        if (num == 1) {
             return OrderType.HERE;
         } else if (num == 2) {
             return OrderType.TOGO;
         } else if (num == 3) {
             return OrderType.DELIVERY;
-        } else {
-            return null;
         }
+        return null;
     }
 
     // 휘낭시에 주문
@@ -148,7 +164,13 @@ public class Main {
 
     // 결제
     static void pay(Financier financier, Beverage beverage) {
-        int totalPrice = financier.price + beverage.price;
+        int totalPrice = 0;
+        if (financier != null) {
+            totalPrice += financier.price;
+        }
+        if (beverage != null) {
+            totalPrice += beverage.price;
+        }
 
         System.out.println("\n--------\n결제\n" +
                  totalPrice + "원을 결제합니다.");
