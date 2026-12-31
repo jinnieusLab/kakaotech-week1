@@ -8,9 +8,15 @@ public class Beverage extends Product {
     public Ingredient ingredient;
 
     @Override
-    public void give(String name, OrderType orderType) {
-        // TODO
-        System.out.println();
+    public void give() {
+        if (orderType == OrderType.HERE)
+            System.out.println(name + " 1개를 머그컵에 담아 서빙합니다.");
+        else if (orderType == OrderType.TOGO) {
+            System.out.println(name + " 1개를 일회용 컵에 담아 고객에게 전달합니다.");
+        }
+        else {
+            System.out.println(name + " 1개를 일회용 컵에 담고, 실링하여 라이더에게 전달합니다.");
+        }
     }
 
     public void prepareCup() {

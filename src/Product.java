@@ -5,7 +5,8 @@ public class Product {
     public int price;
     public OrderType orderType;
 
-    public void give(String name, OrderType orderType) {
-        System.out.println(name + " " + orderType+" 주문을 완료하여 전달합니다.");
+    public void give() {
+        System.out.println(name + " " + orderType+" 주문을 완료하여 전달합니다.\n" +
+                "---" + price + "원 결제 완료---");
     }
 }

@@ -3,7 +3,7 @@ import constant.OrderType;
 public class Financier extends Product {
 
     @Override
-    public void give(String name, OrderType orderType) {
+    public void give() {
         if (orderType == OrderType.HERE)
             System.out.println(name + " 1개를 접시에 담아 서빙합니다.");
         else if (orderType == OrderType.TOGO) {
