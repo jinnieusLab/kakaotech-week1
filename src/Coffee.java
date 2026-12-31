@@ -26,8 +26,6 @@ public class Coffee extends Beverage{
         else pourBase(base);
 
         System.out.println("음료를 완성했습니다.");
-
-        give();
     }
 
     public void extract() {

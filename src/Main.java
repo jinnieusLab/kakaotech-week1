@@ -28,6 +28,7 @@ public class Main {
 
         if (beverage != null) {
             beverage.complete();
+            beverage.give();
         }
         if (financier != null) {
             financier.give();

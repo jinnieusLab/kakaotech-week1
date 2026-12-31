@@ -63,7 +63,5 @@ public class Beverage extends Product {
         putIngredient(ingredient);
 
         System.out.println("음료를 완성했습니다.");
-
-        give();
     }
 }
