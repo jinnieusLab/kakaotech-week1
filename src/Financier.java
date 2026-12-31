@@ -2,6 +2,10 @@ import constant.OrderType;
 
 public class Financier extends Product {
 
+    public Financier(String name, int price, OrderType orderType) {
+        super(name, price, orderType);
+    }
+
     @Override
     public void give() {
         if (orderType == OrderType.HERE)

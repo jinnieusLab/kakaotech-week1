@@ -7,6 +7,13 @@ public class Beverage extends Product {
     public Base base;
     public Ingredient ingredient;
 
+    public Beverage(String name, int price, OrderType orderType, Temperature temperature, Base base, Ingredient ingredient) {
+        super(name, price, orderType);
+        this.temperature = temperature;
+        this.base = base;
+        this.ingredient = ingredient;
+    }
+
     @Override
     public void give() {
         if (orderType == OrderType.HERE)
