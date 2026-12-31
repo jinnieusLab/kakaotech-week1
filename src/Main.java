@@ -42,12 +42,7 @@ public class Main {
                 "3. 배달\n" +
                 "어떻게 이용하시겠습니까? (주문하지 않을 시 0번): ");
 
-        int num = sc.nextInt();
-
-        while (num < 0 || num > 3) {
-            System.out.print("0번부터 3번 사이의 번호를 입력해주세요: ");
-            num = sc.nextInt();
-        }
+        int num = inputNumber(3);
 
         if (num == 1) {
             return OrderType.HERE;
@@ -73,13 +68,7 @@ public class Main {
 
         System.out.print("\n주문할 휘낭시에의 번호를 입력해주세요. (주문하지 않을 시 0번): ");
 
-        int finNum = sc.nextInt();
-
-        while (finNum < 0 || finNum > financierList.length) {
-            System.out.print("0번부터 " + financierList.length + "번 사이의 번호를 입력해주세요: ");
-            finNum = sc.nextInt();
-            System.out.println();
-        }
+        int finNum = inputNumber(financierList.length);
         if (finNum == 0) {
             return null;
         }
@@ -107,12 +96,7 @@ public class Main {
 
         System.out.print("\n주문할 음료의 번호를 입력해주세요. (주문하지 않을 시 0번): ");
 
-        int bevNum = sc.nextInt();
-
-        while (bevNum < 0 || bevNum > menuList.length) {
-            System.out.println("0번부터 " + menuList.length + "번 사이의 번호를 입력해주세요: ");
-            bevNum = sc.nextInt();
-        }
+        int bevNum = inputNumber(menuList.length);
         if (bevNum == 0) {
             return null;
         }
@@ -160,6 +144,17 @@ public class Main {
             }
             System.out.println("1번 또는 2번을 입력해주세요.");
         }
+    }
+
+    // 0번부터 max번 사이의 번호 입력
+    static int inputNumber(int max) {
+        int num = sc.nextInt();
+
+        while (num < 0 || num > max) {
+            System.out.print("0번부터 " + max + "번 사이의 번호를 입력해주세요: ");
+            num = sc.nextInt();
+        }
+        return num;
     }
 
     // 결제
